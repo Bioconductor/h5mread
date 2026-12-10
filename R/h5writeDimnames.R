@@ -119,7 +119,7 @@ validate_lengths_of_h5dimnames <- function(filepath, name)
                       "HDF5 dataset \"", name, "\" (", dim[[along]], ")"))
     }
     dimlabels <- names(dimnames)
-    if (!is.null(dimlabels) && any(is.na(dimlabels)))
+    if (!is.null(dimlabels) && anyNA(dimlabels))
         stop(wmsg("'names(dimnames)' cannot contain NAs"))
     not_NULL
 }

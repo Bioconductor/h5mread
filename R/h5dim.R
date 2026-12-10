@@ -114,7 +114,7 @@ h5readattribs <- function(filepath, group)
 ### Returns an object of class H5IdComponent representing an H5 dataset ID.
 .get_h5dataset <- function(filepath, name)
 {
-    if (substr(name, 1L, 1L) != "/")
+    if (!startsWith(name, "/"))
         name <- paste0("/", name)
     group <- gsub("(.*/)[^/]*$", "\\1", name)
     name <- gsub(".*/([^/]*)$", "\\1", name)

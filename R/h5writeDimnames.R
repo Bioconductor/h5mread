@@ -119,7 +119,7 @@ validate_lengths_of_h5dimnames <- function(filepath, name)
                       "HDF5 dataset \"", name, "\" (", dim[[along]], ")"))
     }
     dimlabels <- names(dimnames)
-    if (!is.null(dimlabels) && any(is.na(dimlabels)))
+    if (!is.null(dimlabels) && anyNA(dimlabels))
         stop(wmsg("'names(dimnames)' cannot contain NAs"))
     not_NULL
 }
@@ -176,20 +176,7 @@ validate_lengths_of_h5dimnames <- function(filepath, name)
         stopifnot(isSingleNumber(chunk))
         chunk <- min(chunk, x_len)
     }
-    ## The only reason we call h5createDataset() before h5write() is because
-    ## the latter has no 'chunk' argument.
-    ## Also, starting with rhdf5 2.57.10, fixed-size string datasets no longer
-    ## support NAs. The recommendation now is to use a variable-length string
-    ## dataset (by setting 'size' to NULL, the default) if there's a chance
-    ## that the character array to write to disk contains NAs.
-    ok <- h5createDataset(filepath, name, dims=x_len,
-                          storage.mode=storage.mode(x),
-                          #size=compute_max_string_size(x),
-                          chunk=chunk)
-    if (!ok)
-        stop(wmsg("failed to create dataset '", name, "' ",
-                  "in file '", filepath, "'"), call.=FALSE)
-    h5write(x, filepath, name)
+    h5write(x, filepath, name, dims=x_len, chunk=chunk)
 }
 
 ### dimnames:   A list (possibly named) with 1 list element per dimension in

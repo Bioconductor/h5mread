@@ -41,7 +41,7 @@ normarg_h5_name <- function(name, what1="'name'",
     if (!isSingleString(name))
         stop(wmsg(what1, " must be a single string specifying ",
                   what2, " in the HDF5 file", what3))
-    if (name == "")
+    if (!nzchar(name))
         stop(wmsg(what1, " cannot be the empty string"))
     if (startsWith(name, "/")) {
         name <- sub("^/*", "/", name)  # only keep first leading slash

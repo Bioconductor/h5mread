@@ -1,12 +1,13 @@
-\name{h5dim}
+\name{h5utils}
 
+\alias{normarg_h5_filepath}
+\alias{normarg_h5_name}
 \alias{h5exists}
 \alias{h5isdataset}
 \alias{h5isgroup}
 \alias{h5readattribs}
 
 \alias{stop_if_big_h5_dimensions}
-
 \alias{h5dim}
 \alias{h5chunkdim}
 

@@ -68,7 +68,8 @@ exportMethods(
 ###
 
 export(
-    ## h5dim.R:
+    ## h5utils.R:
+    normarg_h5_filepath, normarg_h5_name,
     h5exists, h5isdataset, h5isgroup, h5readattribs,
     stop_if_big_h5_dimensions, h5dim, h5chunkdim,
 

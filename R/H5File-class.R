@@ -27,7 +27,7 @@
     filepath <- file_path_as_absolute(filepath)
     if (use.rhdf5) {
         flags <- if (readonly) "H5F_ACC_RDONLY" else "H5F_ACC_RDWR"
-        fid <- .H5Fopen(filepath, flags)
+        fid <- H5Fopen(filepath, flags)
         fid@ID
     } else {
         .Call2("C_h5openlocalfile", filepath, readonly, PACKAGE="h5mread")

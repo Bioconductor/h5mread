@@ -8,7 +8,7 @@ Description: The main function in the h5mread package is h5mread(), which
 biocViews: Infrastructure, DataRepresentation, DataImport
 URL: https://bioconductor.org/packages/h5mread
 BugReports: https://github.com/Bioconductor/h5mread/issues
-Version: 1.7.0
+Version: 1.7.1
 License: Artistic-2.0
 Encoding: UTF-8
 Authors@R: person("Hervé", "Pagès", role=c("aut", "cre"),
@@ -21,8 +21,7 @@ SystemRequirements: GNU make
 Suggests: BiocParallel, ExperimentHub, TENxBrainData, HDF5Array,
 	testthat, knitr, rmarkdown, BiocStyle
 VignetteBuilder: knitr
-Collate: utils.R
-	h5dim.R
+Collate: h5utils.R
 	H5File-class.R
 	h5ls.R
 	H5DSetDescriptor-class.R
